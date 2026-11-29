@@ -1,15 +1,13 @@
 class Solution {
-    public static int gcd(int n1, int n2) {
-        int gcd = 1;
-        int min = Math.min(n1,n2);
-
-        for (int i = 1; i <= min; i++) {
-            if (n1 % i == 0 && n2 % i == 0) {
-                gcd = i;
-            }
+    public int gcd(int n1, int n2) {
+        if (n1 == 0 || n2 == 0) {
+            return n1 == 0 ? n2 : n1;
+        }
+        if (n1 == n2) {
+            return n1;
         }
 
-        return gcd;
+        return gcd(n2, n1 % n2);
     }
 
     public boolean isGoodArray(int[] nums) {
