@@ -36,7 +36,13 @@ class Solution {
                 }
             }
 
-            Arrays.sort(nums, idx, len);
+            int count = 0;
+            for (int i = idx; i < (idx + len) / 2; i++) {
+                int temp = nums[i];
+                nums[i] = nums[len - count - 1];
+                nums[len - count - 1] = temp;
+                count++;
+            }
         }
     }
 }
