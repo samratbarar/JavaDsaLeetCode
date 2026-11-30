@@ -1,22 +1,24 @@
 class Solution {
     public List<Integer> getRow(int rowIndex) {
-        List<Integer> prevList = new ArrayList<>();
-        List<Integer> currList = new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
         
-        for (int i = 1; i <= rowIndex + 1; i++) {
-            currList = new ArrayList<>();
+        for (int col = 1; col <= rowIndex + 1; col++) {
+            long element = 1;
 
-            for (int j = 1; j <= i; j++) {
-                if (j == 1 || j == i) {
-                    currList.add(1);
-                } else {
-                    currList.add(prevList.get(j - 1) + prevList.get(j - 2));
+            if (col == 1 || col == rowIndex + 1) {
+                element = 1;
+            } else {
+                int count = Math.min(col - 1, rowIndex - col + 1);
+
+                for (int i = 0; i < count; i++) {
+                    element *= (rowIndex - i);
+                    element /= i+1;
                 }
             }
 
-            prevList = currList;
+            ans.add((int)element);
         }
 
-        return currList;
+        return ans;
     }
 }
