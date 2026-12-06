@@ -3,18 +3,43 @@ class Solution {
         int len = intervals.length;
         int[] ans = new int[len];
 
-        for (int i = 0; i < len; i++) {
-            int min = Integer.MAX_VALUE;
-            int minIdx = -1;
+        int[][] starting = new int[len][2];
 
-            for (int j = 0; j < len; j++) {
-                if (intervals[i][1] <= intervals[j][0] && intervals[j][0] < min) {
-                    min = intervals[j][0];
-                    minIdx = j;
+        for (int i = 0; i < len; i++) {
+            starting[i][0] = intervals[i][0];
+            starting[i][1] = i;
+        }
+
+        Arrays.sort(starting, Comparator.comparingInt(a -> a[0]));
+
+        for (int i = 0; i < len; i++) {
+            int start = 0, end = len - 1;
+            int mid = start + (end - start) / 2;
+            boolean isEqual = false;
+
+            if (starting[end][0] < intervals[i][1]) {
+                ans[i] = -1;
+                continue;
+            }
+
+            while (start <= end) {
+                mid = start + (end - start) / 2;
+
+                if (starting[mid][0] == intervals[i][1]) {
+                    ans[i] = starting[mid][1];
+                    isEqual = true;
+                }
+
+                if (starting[mid][0] < intervals[i][1]) {
+                    start = mid + 1;
+                } else {
+                    end = mid - 1;
                 }
             }
 
-            ans[i] = minIdx;
+            if (start < len && !isEqual) {
+                ans[i] = starting[start][1];
+            }
         }
 
         return ans;
