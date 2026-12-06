@@ -11,11 +11,15 @@ class Solution {
         }
 
         Arrays.sort(starting, Comparator.comparingInt(a -> a[0]));
-        Arrays.fill(ans, -1);
 
         for (int i = 0; i < len; i++) {
             int start = 0, end = len - 1;
             int mid = start + (end - start) / 2;
+
+            if (starting[end][0] < intervals[i][1]) {
+                ans[i] = -1;
+                continue;
+            }
 
             while (start <= end) {
                 mid = start + (end - start) / 2;
