@@ -6,17 +6,21 @@ class Solution {
 
         for (int num : nums) {
             map.put(num, map.getOrDefault(num, 0) + 1);
-        }
 
-        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-            if (entry.getValue() > minFreq) {
-                ans.add(entry.getKey());
-            }
-
-            if (ans.size() == 2) {
-                break;
+            if (map.get(num) > minFreq && !ans.contains(num)) {
+                ans.add(num);
             }
         }
+
+        // for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+        //     if (entry.getValue() > minFreq) {
+        //         ans.add(entry.getKey());
+        //     }
+
+        //     if (ans.size() == 2) {
+        //         break;
+        //     }
+        // }
 
         return ans;
     }
