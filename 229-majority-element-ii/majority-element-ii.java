@@ -7,14 +7,12 @@ class Solution {
         for (int num : nums) {
             map.put(num, map.getOrDefault(num, 0) + 1);
 
-            if (ans.size() == 2) {
-                break;
+            if (map.get(num) > minFreq && !ans.contains(num)) {
+                ans.add(num);
             }
 
-            if (map.get(num) > minFreq && ans.isEmpty()) {
-                ans.add(num);
-            } else if (map.get(num) > minFreq && ans.get(0) != num) {
-                ans.add(num);
+            if (ans.size() == 2) {
+                break;
             }
         }
 
