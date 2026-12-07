@@ -21,6 +21,10 @@ class Solution {
 
             for (int i = 0; i < len; i++) {
                 hours -= (piles[i] - 1) / mid + 1;
+
+                if (hours < 0) {
+                    break;
+                }
             }
 
             if (hours >= 0) {
