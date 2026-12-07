@@ -10,21 +10,7 @@ class Solution {
             if (map.get(num) > minFreq && !ans.contains(num)) {
                 ans.add(num);
             }
-
-            if (ans.size() == 2) {
-                break;
-            }
         }
-
-        // for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-        //     if (entry.getValue() > minFreq) {
-        //         ans.add(entry.getKey());
-        //     }
-
-        //     if (ans.size() == 2) {
-        //         break;
-        //     }
-        // }
 
         return ans;
     }
