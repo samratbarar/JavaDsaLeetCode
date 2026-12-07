@@ -4,7 +4,7 @@ class Solution {
         int moves = 1;
 
         while (true) {
-            int sum = moves * (moves + 1) / 2;
+            long sum = (long)moves * (moves + 1) / 2;
 
             if (sum >= target && (sum - target) % 2 == 0) {
                 break;
