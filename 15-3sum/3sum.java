@@ -15,10 +15,9 @@ class Solution {
             right = len - 1;
 
             while (left < right) {
-                int target = -nums[i];
-                int sum = nums[left] + nums[right];
+                int sum = nums[i] + nums[left] + nums[right];
 
-                if (sum == target) {
+                if (sum == 0) {
                     ArrayList<Integer> list = new ArrayList<>();
 
                     list.add(nums[i]);
@@ -38,7 +37,7 @@ class Solution {
                     }
 
                     right--;
-                } else if (sum < target) {
+                } else if (sum < 0) {
                     left++;
                 } else {
                     right--;
