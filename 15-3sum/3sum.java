@@ -27,13 +27,13 @@ class Solution {
 
                     ans.add(list);
 
-                    while (left < len - 1 && nums[left] == nums[left + 1]) {
+                    while (left < right && nums[left] == nums[left + 1]) {
                         left++;
                     }
 
                     left++;
 
-                    while (right > 0 && nums[right] == nums[right - 1]) {
+                    while (left < right && nums[right] == nums[right - 1]) {
                         right--;
                     }
 
