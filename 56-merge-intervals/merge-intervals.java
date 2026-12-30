@@ -5,9 +5,7 @@ class Solution {
 
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
 
-        int i = 0;
-
-        for (i = 0; i < intervals.length; i++) {
+        for (int i = 0; i < intervals.length; i++) {
             int newStarting = i;
             int ending = intervals[i][1];
 
