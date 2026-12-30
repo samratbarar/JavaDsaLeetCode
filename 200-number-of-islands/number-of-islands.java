@@ -1,6 +1,6 @@
 class Solution {
     public static void bfs(char[][] graph, boolean vis[][], int[] start) {
-        Queue<int[]> q = new LinkedList<>();
+        Queue<int[]> q = new ArrayDeque<>();
         q.add(start);
         vis[start[0]][start[1]] = true;
 
@@ -30,6 +30,7 @@ class Solution {
             }
         }
     }
+    
     public int numIslands(char[][] grid) {
         boolean[][] vis = new boolean[grid.length][grid[0].length];
         int islands = 0;
