@@ -10,10 +10,6 @@ class Solution {
             }
         }
 
-        while (idx1 >= 0) {
-            nums1[idx--] = nums1[idx1--];
-        }
-
         while (idx2 >= 0) {
             nums1[idx--] = nums2[idx2--];
         }
